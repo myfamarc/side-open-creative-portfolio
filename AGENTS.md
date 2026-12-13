@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Use CSS 3D transforms in `src/styles.css` for decorative portfolio reveals and artwork; avoid a renderer to keep this motion lightweight and SSR-safe.
