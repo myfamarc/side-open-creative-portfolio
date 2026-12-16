@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { ArrowUpRight, Check, Facebook, Instagram, Linkedin, MessageCircle, Send, Sparkles } from "lucide-react";
 import footerLogoFile from "@/assets/famarc_footer_mark.png";
 import heroLogoFile from "@/assets/famarc_hero_wordmark.png";
@@ -40,6 +41,7 @@ const ADS = ["Facebook Ads", "Instagram Ads", "Lead Generation Campaigns", "Busi
 
 function Index() {
   const [selectedService, setSelectedService] = useState<(typeof SERVICES)[number] | null>(null);
+  useScrollReveal();
   return (
     <main className="overflow-x-hidden bg-background font-sans text-foreground">
       {/* FESTIVE STRIP */}
@@ -63,19 +65,19 @@ function Index() {
         </header>
         <div className="mx-auto grid max-w-7xl gap-12 px-6 pb-24 pt-10 lg:grid-cols-[1.3fr_1fr] lg:pt-20">
           <div>
-            <p className="eyebrow text-primary-glow">Creative & Digital Growth Agency</p>
-            <h1 className="mt-6 font-display text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl">
+            <p className="eyebrow animate-rise text-primary-glow">Creative & Digital Growth Agency</p>
+            <h1 className="animate-rise [animation-delay:120ms] mt-6 font-display text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl">
               Creative<br />Ideas.<br />
               <span className="text-outline text-primary-glow">Powerful</span><br />
               Execution<span className="text-accent">.</span>
             </h1>
-            <p className="mt-8 max-w-lg text-lg text-ink-foreground/70">From branding and content creation to commercial shoots and performance marketing, we help businesses build, communicate and grow.</p>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <p className="animate-rise [animation-delay:240ms] mt-8 max-w-lg text-lg text-ink-foreground/70">From branding and content creation to commercial shoots and performance marketing, we help businesses build, communicate and grow.</p>
+            <div className="animate-rise [animation-delay:360ms] mt-10 flex flex-wrap gap-3">
               <a href="#start" className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground shadow-[0_10px_40px_-10px] shadow-primary transition hover:bg-primary-glow">Start your project <ArrowUpRight className="size-4 transition group-hover:rotate-45" /></a>
               <a href="#work" className="inline-flex items-center rounded-full border border-ink-foreground/25 px-7 py-4 font-semibold hover:bg-ink-foreground/10">See our work</a>
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
+          <div className="animate-rise [animation-delay:300ms] relative mx-auto w-full max-w-sm lg:max-w-none">
             <div className="absolute -inset-3 rotate-3 rounded-[2rem] bg-brand" />
             <div className="relative overflow-hidden rounded-[2rem]">
               <img src={heroImg.url} alt="Sony mirrorless camera" fetchPriority="high" width={1200} height={1600} className="aspect-[3/4] w-full object-cover" />
@@ -84,7 +86,7 @@ function Index() {
                 <p className="mt-2 font-display text-xl font-bold">A creative & digital growth agency for modern businesses.</p>
               </div>
             </div>
-            <div className="absolute -left-6 top-10 hidden rotate-[-8deg] rounded-2xl bg-accent px-4 py-3 font-display text-sm font-bold text-accent-foreground shadow-xl sm:block">
+            <div className="animate-float absolute -left-6 top-10 hidden rotate-[-8deg] rounded-2xl bg-accent px-4 py-3 font-display text-sm font-bold text-accent-foreground shadow-xl sm:block">
               <Sparkles className="mb-1 size-4" /> All-in-one studio
             </div>
           </div>
@@ -106,19 +108,19 @@ function Index() {
       <section id="work" className="bg-secondary py-28">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-10 lg:grid-cols-2">
-            <div>
+            <div data-reveal>
               <p className="eyebrow text-primary">Commercial photography & video shoots</p>
               <h2 className="mt-4 font-display text-4xl font-black leading-tight sm:text-6xl">We bring the camera <span className="text-primary">to you.</span></h2>
               <p className="mt-6 max-w-md text-muted-foreground">From capturing your product to shooting professional promotional videos, FAMARC helps businesses bring their ideas to life through on-location photography and video production.</p>
               <span className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm text-ink-foreground"><span className="size-2 animate-pulse rounded-full bg-accent" /> Available for on-location shoots</span>
             </div>
-            <ul className="grid content-start gap-x-6 sm:grid-cols-2">
+            <ul data-reveal className="grid content-start gap-x-6 sm:grid-cols-2">
               {["Business promotional shoots", "Product photography", "Product video shoots", "Fashion & brand shoots", "Commercial advertisements", "Business profile videos", "Instagram reels shoots", "Restaurant & cafe shoots", "On-location video production", "Creative ad production"].map((t) => (
                 <li key={t} className="flex items-center gap-3 border-b border-border py-3 text-sm"><Check className="size-4 shrink-0 text-primary" />{t}</li>
               ))}
             </ul>
           </div>
-          <div className="mt-16 grid auto-rows-[220px] gap-4 md:grid-cols-4">
+          <div data-reveal className="mt-16 grid auto-rows-[220px] gap-4 md:grid-cols-4">
             <Tile img={heroImg.url} label="Commercial Video Production" tag="Video" className="md:col-span-2 md:row-span-2" />
             <Tile img={fashionImg.url} label="Brand Promotional Shoots" tag="Photo" />
             <Tile img={productImg.url} label="Product Photography" tag="Photo" />
@@ -129,26 +131,34 @@ function Index() {
 
       {/* SERVICES */}
       <section id="services" className="mx-auto w-full max-w-7xl px-6 py-28">
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+        <div data-reveal className="grid gap-6 lg:grid-cols-2 lg:items-end">
           <div>
             <p className="eyebrow text-primary">Services</p>
             <h2 className="mt-4 font-display text-4xl font-black leading-tight sm:text-5xl">Everything your brand needs, <span className="text-primary">under one roof.</span></h2>
           </div>
           <p className="text-muted-foreground lg:max-w-md lg:justify-self-end">Every project is scoped to your goals, so pricing is shared on enquiry. Choose a service to get started.</p>
         </div>
-        <div className="mt-14 divide-y divide-border border-y border-border">
+        <div className="mt-14 grid gap-12">
           {SERVICES.map((service) => (
-            <button
-              key={service.n}
-              type="button"
-              onClick={() => setSelectedService(service)}
-              aria-label={`Enquire about ${service.title}`}
-              className="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-6 py-7 text-left"
-            >
-              <span className="font-mono text-sm text-muted-foreground">{service.n}</span>
-              <span className="font-display text-2xl font-bold transition group-hover:translate-x-2 group-hover:text-primary sm:text-4xl">{service.title}</span>
-              <span className="grid size-12 place-items-center rounded-full border border-border transition group-hover:rotate-45 group-hover:bg-primary group-hover:text-primary-foreground"><ArrowUpRight className="size-5" /></span>
-            </button>
+            <div key={service.n} className="grid items-start gap-5 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+              <div data-reveal>
+                <div className="rounded-2xl bg-brand p-6 text-primary-foreground shadow-[0_24px_50px_-24px] shadow-primary transition duration-300 hover:-translate-y-1.5 sm:p-7">
+                  <span className="font-mono text-xs text-primary-foreground/70">{service.n}</span>
+                  <h3 className="mt-4 font-display text-2xl font-black leading-tight sm:text-3xl">{service.title}</h3>
+                  <p className="mt-4 max-w-xs text-sm text-primary-foreground/80">{service.blurb}</p>
+                </div>
+              </div>
+              <ul data-reveal className="border-t border-foreground">
+                {service.items.map((item) => (
+                  <li key={item} className="border-b border-border">
+                    <button type="button" onClick={() => setSelectedService(service)} aria-label={`Enquire about ${item}`} className="group flex w-full items-center justify-between gap-4 py-3.5 text-left">
+                      <span className="transition group-hover:translate-x-2 group-hover:text-primary">{item}</span>
+                      <span className="eyebrow flex shrink-0 items-center gap-1 text-muted-foreground group-hover:text-primary">Enquire <ArrowUpRight className="size-3.5 transition group-hover:rotate-45" /></span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </section>
@@ -157,7 +167,7 @@ function Index() {
       <section id="ads" className="relative isolate bg-ink py-28 text-ink-foreground">
         <div className="absolute left-0 top-0 -z-10 size-[30rem] rounded-full bg-primary/40 blur-[140px]" />
         <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[1.3fr_1fr]">
-          <div>
+          <div data-reveal>
             <p className="eyebrow text-primary-glow">Meta ads & performance marketing</p>
             <h2 className="mt-4 font-display text-4xl font-black leading-tight sm:text-5xl">Reach the right audience. <span className="text-accent">Every rupee working.</span></h2>
             <p className="mt-6 max-w-lg text-ink-foreground/70">We plan, launch and optimise campaigns across Facebook and Instagram, built around your goals and tracked to results.</p>
@@ -174,7 +184,7 @@ function Index() {
               </div>
             </div>
           </div>
-          <ul className="self-center">
+          <ul data-reveal className="self-center">
             {ADS.map((t, i) => (
               <li key={t} className="group flex items-center gap-4 border-b border-ink-foreground/10 py-3.5 transition hover:pl-2">
                 <span className="font-mono text-xs text-ink-foreground/40">{String(i + 1).padStart(2, "0")}</span>
@@ -268,7 +278,7 @@ function ProjectForm() {
   return (
     <section id="start" className="mx-auto max-w-7xl px-6 py-28">
       <div className="grid gap-14 lg:grid-cols-[1fr_1.5fr]">
-        <div>
+        <div data-reveal>
           <p className="eyebrow text-primary">Start your project</p>
           <h2 className="mt-4 font-display text-4xl font-black leading-tight sm:text-6xl">Tell us what you <span className="text-primary">need.</span></h2>
           <p className="mt-6 max-w-sm text-muted-foreground">Pick everything that applies. Your brief opens straight in WhatsApp, where you can send it to us.</p>
