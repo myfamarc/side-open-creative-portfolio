@@ -47,7 +47,7 @@ function Index() {
         <div className="absolute -right-40 -top-40 -z-10 size-[42rem] rounded-full bg-primary/50 blur-[140px]" />
         <div className="absolute -bottom-60 left-1/4 -z-10 size-[30rem] rounded-full bg-primary-glow/20 blur-[120px]" />
         <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-          <img src={heroLogo.url} alt="FAMARC" width={1570} height={209} className="h-6 w-auto sm:h-7" />
+          <img src={heroLogo.url} alt="FAMARC" width={1570} height={209} className="h-4 w-auto sm:h-5" />
           <nav className="hidden gap-8 text-sm text-ink-foreground/70 md:flex">
             <a href="#work" className="hover:text-ink-foreground">Work</a>
             <a href="#services" className="hover:text-ink-foreground">Services</a>
