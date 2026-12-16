@@ -94,7 +94,7 @@
   --secondary: oklch(0.95 0.02 290);
   --secondary-foreground: oklch(0.2 0.05 285);
   --muted: oklch(0.95 0.01 290);
-  --muted-foreground: oklch(0.48 0.03 285);
+  --muted-foreground: oklch(0.36 0.02 285);
   --accent: oklch(0.88 0.19 125);
   --accent-foreground: oklch(0.16 0.03 285);
   --destructive: oklch(0.577 0.245 27.325);
@@ -161,4 +161,11 @@ button:not(:disabled) { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-sway { animation: none; }
+}
+
+@keyframes pop { from { opacity: 0; scale: 0.8; translate: 0 16px; } 60% { scale: 1.04; } }
+@utility animate-pop { animation: pop 0.6s ease-out backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop { animation: none; }
 }

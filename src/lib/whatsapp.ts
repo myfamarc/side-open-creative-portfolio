@@ -21,3 +21,7 @@ export const WHATSAPP_SECONDARY = "917704070448";
 export function buildChatLink(number: string) {
   return `https://wa.me/${number}?text=${encodeURIComponent("Hi FAMARC! I'd like to know more about your services.")}`;
 }
+
+export function buildGuidanceLink() {
+  return `https://wa.me/${WHATSAPP_PRIMARY}?text=${encodeURIComponent("Hi FAMARC! I'd like to book a 1:1 guidance call with your expert.")}`;
+}

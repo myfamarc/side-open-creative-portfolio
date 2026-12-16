@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { GuideWindow } from "@/components/guide-window";
 import { TextCallButton } from "@/components/text-call-button";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { ArrowUpRight, Check, Facebook, Instagram, Linkedin, MessageCircle, Send, Sparkles } from "lucide-react";
@@ -290,7 +291,6 @@ function ProjectForm() {
   const [details, setDetails] = useState("");
   const [step, setStep] = useState(1);
   const ready = name.trim().length > 0 && business.trim().length > 0;
-  const canContinue = step === 1 ? name.trim().length > 0 : business.trim().length > 0;
   const toggle = (s: string) => setPicked((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
 
   return (
@@ -300,12 +300,13 @@ function ProjectForm() {
           <p className="eyebrow text-primary">Start your project</p>
           <h2 className="mt-4 font-display text-4xl font-black leading-tight sm:text-6xl">Tell us what you <span className="text-primary">need.</span></h2>
           <p className="mt-6 max-w-sm text-muted-foreground">Three quick steps. Only your name and business name are needed. Your brief then opens in WhatsApp.</p>
+          <GuideWindow />
         </div>
         <form
           onSubmit={(e) => {
             e.preventDefault();
             if (step < 3) {
-              if (canContinue) setStep(step + 1);
+              if (ready) setStep(step + 1);
               return;
             }
             if (ready) window.open(buildWhatsAppLink({ name, business, services: picked, details }), "_blank", "noopener");
@@ -319,16 +320,16 @@ function ProjectForm() {
           </div>
           <div key={step} className="animate-rise">
             {step === 1 && (
-              <label className="block font-display text-lg font-bold">What's your name?
-                <input autoComplete="name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className="mt-4 w-full rounded-xl border border-input bg-background px-4 py-3 outline-hidden focus:border-primary font-sans text-base font-normal" />
-              </label>
+              <div className="grid gap-5">
+                <label className="block font-display text-base font-bold">Your name
+                  <input autoComplete="name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className="mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 font-sans text-base font-normal outline-hidden focus:border-primary" />
+                </label>
+                <label className="block font-display text-base font-bold">Business name
+                  <input autoComplete="organization" required value={business} onChange={(e) => setBusiness(e.target.value)} placeholder="Business name" className="mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 font-sans text-base font-normal outline-hidden focus:border-primary" />
+                </label>
+              </div>
             )}
             {step === 2 && (
-              <label className="block font-display text-lg font-bold">What's your business name?
-                <input autoFocus autoComplete="organization" required value={business} onChange={(e) => setBusiness(e.target.value)} placeholder="Business name" className="mt-4 w-full rounded-xl border border-input bg-background px-4 py-3 outline-hidden focus:border-primary font-sans text-base font-normal" />
-              </label>
-            )}
-            {step === 3 && (
               <>
                 <h3 className="font-display text-lg font-bold">What do you need? <span className="text-sm text-muted-foreground">(optional)</span></h3>
                 <div className="mt-5 flex flex-wrap gap-2">
@@ -342,7 +343,12 @@ function ProjectForm() {
               );
             })}
                 </div>
-                <textarea aria-label="Project details" value={details} onChange={(e) => setDetails(e.target.value)} placeholder="Anything else we should know? (optional)" rows={3} className="mt-5 w-full rounded-xl border border-input bg-background px-4 py-3 outline-hidden focus:border-primary" />
+              </>
+            )}
+            {step === 3 && (
+              <>
+                <h3 className="font-display text-lg font-bold">Anything else? <span className="text-sm text-muted-foreground">(optional)</span></h3>
+                <textarea aria-label="Project details" value={details} onChange={(e) => setDetails(e.target.value)} placeholder="Anything else we should know? (optional)" rows={3} className="mt-4 w-full rounded-xl border border-input bg-background px-4 py-3 outline-hidden focus:border-primary" />
                 <div className="mt-5 rounded-2xl bg-secondary p-4 text-sm">
                   <p className="eyebrow text-primary">Your message preview</p>
                   <p className="mt-2 whitespace-pre-line">{decodeURIComponent(buildWhatsAppLink({ name, business, services: picked, details }).split("text=")[1] ?? "")}</p>
@@ -352,7 +358,7 @@ function ProjectForm() {
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             {step > 1 && <button type="button" onClick={() => setStep(step - 1)} className="rounded-full border border-border px-6 py-4 font-bold hover:border-primary">Back</button>}
-            <button key={step === 3 ? "send" : "next"} type="submit" disabled={step < 3 ? !canContinue : !ready} className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-extrabold text-primary-foreground transition enabled:hover:bg-primary-glow disabled:opacity-40">
+            <button key={step === 3 ? "send" : "next"} type="submit" disabled={!ready} className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-extrabold text-primary-foreground transition enabled:hover:bg-primary-glow disabled:opacity-40">
               {step < 3 ? <>Next <ArrowUpRight className="size-4" /></> : <><Send className="size-4" /> Send Us on WhatsApp</>}
             </button>
           </div>
