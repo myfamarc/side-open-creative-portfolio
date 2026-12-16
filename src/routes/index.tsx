@@ -1,14 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, Check, Facebook, Instagram, Linkedin, MessageCircle, Send, Sparkles } from "lucide-react";
-import footerLogo from "@/assets/famarc_footer_mark.png.asset.json";
-import heroLogo from "@/assets/famarc_hero_wordmark.png.asset.json";
-import heroImg from "@/assets/shoot_hero.jpg.asset.json";
-import fashionImg from "@/assets/shoot_fashion.jpg.asset.json";
-import productImg from "@/assets/shoot_product.jpg.asset.json";
-import locationImg from "@/assets/shoot_location.jpg.asset.json";
+import footerLogoFile from "@/assets/famarc_footer_mark.png";
+import heroLogoFile from "@/assets/famarc_hero_wordmark.png";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { buildWhatsAppLink, WHATSAPP_PRIMARY } from "@/lib/whatsapp";
+
+const footerLogo = { url: footerLogoFile };
+const heroLogo = { url: heroLogoFile };
+// Stock photos from Unsplash (free Unsplash License)
+const heroImg = { url: "https://images.unsplash.com/photo-1781127445118-8140677fdea1?fm=jpg&q=80&w=1600&auto=format&fit=crop" };
+const fashionImg = { url: "https://images.unsplash.com/photo-1762314908181-42bbf3793da2?fm=jpg&q=80&w=1600&auto=format&fit=crop" };
+const productImg = { url: "https://images.unsplash.com/photo-1760920250029-36af9369a0bb?fm=jpg&q=80&w=1600&auto=format&fit=crop" };
+const locationImg = { url: "https://images.unsplash.com/photo-1758390851386-79c99432120e?fm=jpg&q=80&w=1600&auto=format&fit=crop" };
 
 export const Route = createFileRoute("/")({
   head: () => ({
