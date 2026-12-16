@@ -163,23 +163,9 @@ button:not(:disabled) { cursor: pointer; }
   .animate-sway { animation: none; }
 }
 
-@keyframes pop { from { opacity: 0; scale: 0.8; translate: 0 16px; } 60% { scale: 1.04; } }
-@utility animate-pop { animation: pop 0.6s ease-out backwards; }
+@keyframes marquee-up { to { translate: 0 -50%; } }
+@utility animate-marquee-up { animation: marquee-up 14s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-pop { animation: none; }
-}
-
-@utility neon-card { box-shadow: 0 0 18px var(--primary-glow), 0 0 56px -8px var(--primary-glow); }
-
-/* Charcoal version of the theme for the brief form. */
-.dark-panel {
-  --card: oklch(0.24 0.015 285);
-  --background: oklch(0.3 0.015 285);
-  --secondary: oklch(0.3 0.015 285);
-  --foreground: oklch(0.98 0 0);
-  --muted-foreground: oklch(0.8 0.01 285);
-  --border: oklch(0.45 0.02 285);
-  --input: oklch(0.45 0.02 285);
-  --primary: oklch(0.62 0.23 292);
+  .animate-marquee-up { animation: none; }
 }

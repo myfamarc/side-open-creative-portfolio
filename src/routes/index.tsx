@@ -295,13 +295,13 @@ function ProjectForm() {
 
   return (
     <section id="start" className="mx-auto max-w-7xl px-6 py-28">
-      <div className="grid items-start gap-10 lg:grid-cols-[1.2fr_1fr]">
-        <div data-reveal className="lg:col-span-2">
+      <div data-reveal>
           <p className="eyebrow text-primary">Start your project</p>
           <h2 className="mt-4 font-display text-4xl font-black leading-tight sm:text-6xl">Tell us what you <span className="text-primary">need.</span></h2>
           <p className="mt-6 max-w-sm text-muted-foreground">Three quick steps. Only your name and business name are needed. Your brief then opens in WhatsApp.</p>
         </div>
-        <div data-reveal className="lg:order-2">
+      <div className="mt-10 grid items-start gap-8 rounded-[2rem] bg-neutral-200 p-4 sm:p-8 lg:grid-cols-[1.2fr_1fr]">
+        <div className="lg:order-2">
           <GuideWindow />
         </div>
         <form
@@ -313,7 +313,7 @@ function ProjectForm() {
             }
             if (ready) window.open(buildWhatsAppLink({ name, business, services: picked, details }), "_blank", "noopener");
           }}
-          className="dark-panel rounded-[2rem] border border-border bg-card p-6 text-foreground shadow-2xl sm:p-10 lg:order-1"
+          className="rounded-3xl bg-white p-6 sm:p-10 lg:order-1"
         >
           <div role="progressbar" aria-label={`Step ${step} of 3`} aria-valuenow={step} aria-valuemin={1} aria-valuemax={3} className="mb-8 flex justify-center gap-2">
             {[1, 2, 3].map((n) => (
