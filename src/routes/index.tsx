@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { TextCallButton } from "@/components/text-call-button";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { ArrowUpRight, Check, Facebook, Instagram, Linkedin, MessageCircle, Send, Sparkles } from "lucide-react";
 import footerLogoFile from "@/assets/famarc_footer_mark.png";
 import heroLogoFile from "@/assets/famarc_hero_wordmark.png";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { buildContactLink, buildFestiveLink, buildWhatsAppLink, buildChatLink, WHATSAPP_PRIMARY, WHATSAPP_SECONDARY } from "@/lib/whatsapp";
+import { buildFestiveLink, buildWhatsAppLink, buildChatLink, WHATSAPP_PRIMARY, WHATSAPP_SECONDARY } from "@/lib/whatsapp";
 
 const footerLogo = { url: footerLogoFile };
 const heroLogo = { url: heroLogoFile };
@@ -60,8 +61,9 @@ function Index() {
             <a href="#work" className="nav-link hover:text-ink-foreground">Work</a>
             <a href="#services" className="nav-link hover:text-ink-foreground">Services</a>
             <a href="#ads" className="nav-link hover:text-ink-foreground">Meta Ads</a>
+            <a href="/about" className="nav-link hover:text-ink-foreground">About</a>
           </nav>
-          <a href="#start" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-extrabold text-accent-foreground transition hover:scale-105"><MessageCircle className="size-4" /> Contact Us</a>
+          <TextCallButton />
         </header>
         <div className="mx-auto grid max-w-7xl gap-12 px-6 pb-24 pt-10 lg:grid-cols-[1.3fr_1fr] lg:pt-20">
           <div>
@@ -73,7 +75,7 @@ function Index() {
             </h1>
             <p className="animate-rise [animation-delay:240ms] mt-8 max-w-lg text-lg text-ink-foreground/70">From branding and content creation to commercial shoots and performance marketing, we help businesses build, communicate and grow.</p>
             <div className="animate-rise [animation-delay:360ms] mt-10 flex flex-wrap gap-3">
-              <a href="#start" className="animate-sway inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 font-extrabold text-primary shadow-xl hover:[animation-play-state:paused]"><MessageCircle className="size-5" /> Contact Us!</a>
+              <a href="#start" className="animate-sway inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-extrabold text-primary-foreground shadow-xl shadow-primary/40 hover:[animation-play-state:paused]"><MessageCircle className="size-5" /> Contact Us!</a>
               <a href="#work" className="inline-flex items-center rounded-full border border-ink-foreground/25 px-7 py-4 font-semibold hover:bg-ink-foreground/10">See our work</a>
             </div>
           </div>
@@ -202,15 +204,6 @@ function Index() {
 
       <ProjectForm />
 
-      {/* KANPUR */}
-      <section aria-labelledby="kanpur" className="border-t border-border px-6 py-16">
-        <div className="mx-auto max-w-7xl">
-          <h2 id="kanpur" className="font-display text-2xl font-black sm:text-3xl">Marketing agency & video editing in Kanpur</h2>
-          <p className="mt-4 max-w-2xl text-muted-foreground">FAMARC is a creative and digital marketing agency in Kanpur, India, offering branding, video production and editing, social media, Meta ads and websites for local businesses.</p>
-          <p className="mt-3 text-muted-foreground">Video editor: <a href="https://www.theharshitupadhyay.com" target="_blank" rel="noreferrer" className="font-bold text-primary underline underline-offset-4">Harshit Upadhyay</a></p>
-        </div>
-      </section>
-
       <footer className="border-t border-border bg-secondary pb-28 pt-14 text-foreground">
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex items-center gap-4">
@@ -232,12 +225,9 @@ function Index() {
             <a href="https://www.facebook.com/profile.php?id=61596926972377" target="_blank" rel="noreferrer" aria-label="FAMARC on Facebook" className="social-link"><Facebook className="size-5" /></a>
             <a href="https://www.linkedin.com/company/famarc" target="_blank" rel="noreferrer" aria-label="FAMARC on LinkedIn" className="social-link"><Linkedin className="size-5" /></a>
           </div>
-          <p className="mt-8 text-sm text-muted-foreground">© {new Date().getFullYear()} FAMARC · Kanpur, India</p>
+          <p className="mt-8 text-sm text-muted-foreground">© {new Date().getFullYear()} FAMARC · Kanpur, India · <a href="/about" className="font-bold text-primary underline underline-offset-4">About us</a></p>
         </div>
       </footer>
-      <a href={buildContactLink()} target="_blank" rel="noreferrer" aria-label="Contact us on WhatsApp" className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3.5 text-sm font-extrabold text-primary-foreground shadow-xl ring-2 ring-white/40 transition hover:scale-105 active:scale-95">
-        <MessageCircle className="size-5" /> Contact Us
-      </a>
       {selectedService && <ServiceInquiryDialog service={selectedService} onClose={() => setSelectedService(null)} />}
     </main>
   );
@@ -298,8 +288,9 @@ function ProjectForm() {
   const [name, setName] = useState("");
   const [business, setBusiness] = useState("");
   const [details, setDetails] = useState("");
-  const ready = name.trim().length > 0 && picked.length > 0;
-  const progress = (picked.length > 0 ? 50 : 0) + (name.trim() ? 50 : 0);
+  const [step, setStep] = useState(1);
+  const ready = name.trim().length > 0 && business.trim().length > 0;
+  const canContinue = step === 1 ? name.trim().length > 0 : business.trim().length > 0;
   const toggle = (s: string) => setPicked((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
 
   return (
@@ -308,25 +299,41 @@ function ProjectForm() {
         <div data-reveal>
           <p className="eyebrow text-primary">Start your project</p>
           <h2 className="mt-4 font-display text-4xl font-black leading-tight sm:text-6xl">Tell us what you <span className="text-primary">need.</span></h2>
-          <p className="mt-6 max-w-sm text-muted-foreground">Pick everything that applies. Your brief opens straight in WhatsApp, where you can send it to us.</p>
+          <p className="mt-6 max-w-sm text-muted-foreground">Three quick steps. Only your name and business name are needed. Your brief then opens in WhatsApp.</p>
         </div>
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (!ready) return;
-            window.open(buildWhatsAppLink({ name, business, services: picked, details }), "_blank", "noopener");
+            if (step < 3) {
+              if (canContinue) setStep(step + 1);
+              return;
+            }
+            if (ready) window.open(buildWhatsAppLink({ name, business, services: picked, details }), "_blank", "noopener");
           }}
           className="rounded-[2rem] border border-border bg-card p-6 shadow-[0_30px_80px_-40px] shadow-primary/40 sm:p-10"
         >
-          <div className="mb-8">
-            <div className="flex justify-between text-sm font-extrabold"><span>{progress === 100 ? "All set! 🎉" : progress ? "Almost there 👍" : "Let's start 👇"}</span><span className="text-primary">{progress}%</span></div>
-            <div role="progressbar" aria-label="Form progress" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} className="mt-2 h-2 overflow-hidden rounded-full bg-secondary">
-              <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${progress}%` }} />
-            </div>
-          </div>
-          <p className="eyebrow text-primary">01</p>
-          <h3 className="mt-1 font-display text-lg font-bold">What do you need?</h3>
-          <div className="mt-5 flex flex-wrap gap-2">
+          <ol className="mb-8 grid grid-cols-3 gap-2">
+            {["Your name", "Business", "Optional"].map((label, i) => (
+              <li key={label} aria-current={step === i + 1 ? "step" : undefined} className={`border-t-4 pt-2 text-xs font-extrabold transition-colors duration-500 ${step >= i + 1 ? "border-primary text-primary" : "border-border text-muted-foreground"}`}>
+                {i + 1}. {label}
+              </li>
+            ))}
+          </ol>
+          <div key={step} className="animate-rise">
+            {step === 1 && (
+              <label className="block font-display text-lg font-bold">What's your name?
+                <input autoComplete="name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className="mt-4 w-full rounded-xl border border-input bg-background px-4 py-3 outline-hidden focus:border-primary font-sans text-base font-normal" />
+              </label>
+            )}
+            {step === 2 && (
+              <label className="block font-display text-lg font-bold">What's your business name?
+                <input autoFocus autoComplete="organization" required value={business} onChange={(e) => setBusiness(e.target.value)} placeholder="Business name" className="mt-4 w-full rounded-xl border border-input bg-background px-4 py-3 outline-hidden focus:border-primary font-sans text-base font-normal" />
+              </label>
+            )}
+            {step === 3 && (
+              <>
+                <h3 className="font-display text-lg font-bold">What do you need? <span className="text-sm text-muted-foreground">(optional)</span></h3>
+                <div className="mt-5 flex flex-wrap gap-2">
             {NEEDS.map((s) => {
               const on = picked.includes(s);
               return (
@@ -336,25 +343,21 @@ function ProjectForm() {
                 </button>
               );
             })}
+                </div>
+                <textarea aria-label="Project details" value={details} onChange={(e) => setDetails(e.target.value)} placeholder="Anything else we should know? (optional)" rows={3} className="mt-5 w-full rounded-xl border border-input bg-background px-4 py-3 outline-hidden focus:border-primary" />
+                <div className="mt-5 rounded-2xl bg-secondary p-4 text-sm">
+                  <p className="eyebrow text-primary">Your message preview</p>
+                  <p className="mt-2 whitespace-pre-line">{decodeURIComponent(buildWhatsAppLink({ name, business, services: picked, details }).split("text=")[1] ?? "")}</p>
+                </div>
+              </>
+            )}
           </div>
-          {picked.length > 0 && <button type="button" onClick={() => setPicked([])} className="mt-3 text-xs font-bold text-primary underline">Clear {picked.length} selected</button>}
-          <p className="eyebrow mt-10 text-primary">02</p>
-          <h3 className="mt-1 font-display text-lg font-bold">A little about you</h3>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <input aria-label="Your name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className="rounded-xl border border-input bg-background px-4 py-3 outline-hidden focus:border-primary" />
-            <input aria-label="Business name" value={business} onChange={(e) => setBusiness(e.target.value)} placeholder="Business name" className="rounded-xl border border-input bg-background px-4 py-3 outline-hidden focus:border-primary" />
-            <textarea aria-label="Project details" value={details} onChange={(e) => setDetails(e.target.value)} placeholder="Anything else we should know? (optional)" rows={3} className="rounded-xl border border-input bg-background px-4 py-3 outline-hidden focus:border-primary sm:col-span-2" />
+          <div className="mt-8 flex flex-wrap gap-3">
+            {step > 1 && <button type="button" onClick={() => setStep(step - 1)} className="rounded-full border border-border px-6 py-4 font-bold hover:border-primary">Back</button>}
+            <button key={step === 3 ? "send" : "next"} type="submit" disabled={step < 3 ? !canContinue : !ready} className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-extrabold text-primary-foreground transition enabled:hover:bg-primary-glow disabled:opacity-40">
+              {step < 3 ? <>Next <ArrowUpRight className="size-4" /></> : <><Send className="size-4" /> Send on WhatsApp</>}
+            </button>
           </div>
-          {ready && (
-            <div className="animate-rise mt-6 rounded-2xl bg-secondary p-4 text-sm">
-              <p className="eyebrow text-primary">Your message preview</p>
-              <p className="mt-2 whitespace-pre-line">{decodeURIComponent(buildWhatsAppLink({ name, business, services: picked, details }).split("text=")[1] ?? "")}</p>
-            </div>
-          )}
-          <button type="submit" disabled={!ready} className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground transition enabled:hover:bg-primary-glow disabled:opacity-40">
-            <Send className="size-4" /> Send brief on WhatsApp
-          </button>
-          <p className="mt-3 text-xs text-muted-foreground">{ready ? `${picked.length} selected, ready to send.` : "Pick at least one service and add your name."}</p>
         </form>
       </div>
     </section>
