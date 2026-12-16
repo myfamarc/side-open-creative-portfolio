@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import { MessageCircle } from "lucide-react";
-import { buildGuidanceLink } from "@/lib/whatsapp";
 
 const CARDS = [
   { title: "We look into your business", text: "Our expert studies what you do today." },
@@ -20,24 +18,22 @@ export function GuideWindow() {
   const card = CARDS[index]!;
 
   return (
-    <div className="mt-8 rounded-[2rem] bg-neutral-800 p-6 text-white shadow-2xl sm:p-8">
-      <p className="eyebrow text-accent">1:1 guidance call with our expert</p>
-      <h3 className="mt-3 font-display text-2xl font-black">Our Expert Will Guide You</h3>
-      <div className="mt-6 min-h-40">
-        <div key={index} className="animate-pop rounded-2xl bg-white p-5 text-neutral-900">
-          <span className="font-mono text-xs font-bold text-primary">0{index + 1}</span>
-          <p className="mt-2 font-display text-lg font-bold">{card.title}</p>
-          <p className="mt-2 text-sm text-neutral-700">{card.text}</p>
+    <div className="neon-card rounded-[2rem] border-2 border-primary bg-white p-6 text-neutral-900 sm:p-10">
+      <p className="eyebrow font-bold text-primary">1:1 guidance call with our expert</p>
+      <h3 className="mt-3 font-display text-3xl font-black leading-tight sm:text-4xl">Our Expert Will Guide You</h3>
+      <div className="mt-8 min-h-64 sm:min-h-60">
+        <div key={index} className="animate-pop neon-card rounded-3xl bg-primary p-6 text-primary-foreground sm:p-8">
+          <span className="font-mono text-base font-bold">0{index + 1}</span>
+          <p className="mt-2 font-display text-2xl font-black leading-snug sm:text-3xl">{card.title}</p>
+          <p className="mt-3 text-lg">{card.text}</p>
         </div>
       </div>
       <div aria-hidden className="mt-4 flex gap-2">
         {CARDS.map((c, i) => (
-          <span key={c.title} className={`h-2 rounded-full transition-all duration-500 ${i === index ? "w-8 bg-accent" : "w-2 bg-white/30"}`} />
+          <span key={c.title} className={`h-2 rounded-full transition-all duration-500 ${i === index ? "w-8 bg-primary" : "w-2 bg-primary/25"}`} />
         ))}
       </div>
-      <a href={buildGuidanceLink()} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-extrabold text-primary-foreground transition hover:scale-105">
-        <MessageCircle className="size-4" /> Book your 1:1 call
-      </a>
+      <p className="mt-6 text-lg font-bold">Fill the form to get your 1:1 guidance call.</p>
     </div>
   );
 }
