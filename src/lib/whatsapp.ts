@@ -8,3 +8,7 @@ export function buildWhatsAppLink(input: { name: string; business: string; servi
   if (input.details?.trim()) lines.push(input.details.trim());
   return `https://wa.me/${WHATSAPP_PRIMARY}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
+
+export function buildFestiveLink() {
+  return `https://wa.me/${WHATSAPP_PRIMARY}?text=${encodeURIComponent("Hi FAMARC! I want to boost my business this Christmas and New Year.")}`;
+}
