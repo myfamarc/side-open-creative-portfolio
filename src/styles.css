@@ -146,3 +146,12 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-rise, .animate-float { animation: none; }
 }
+
+html { scroll-behavior: smooth; }
+.nav-link { background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; transition: background-size 200ms ease, color 200ms ease; padding-bottom: 4px; }
+.nav-link:hover { background-size: 100% 2px; }
+button:not(:disabled) { cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
