@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, Facebook, Instagram, Linkedin, MessageCircle, Send
 import footerLogoFile from "@/assets/famarc_footer_mark.png";
 import heroLogoFile from "@/assets/famarc_hero_wordmark.png";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { buildWhatsAppLink, WHATSAPP_PRIMARY } from "@/lib/whatsapp";
+import { buildFestiveLink, buildWhatsAppLink, WHATSAPP_PRIMARY } from "@/lib/whatsapp";
 
 const footerLogo = { url: footerLogoFile };
 const heroLogo = { url: heroLogoFile };
@@ -42,6 +42,12 @@ function Index() {
   const [selectedService, setSelectedService] = useState<(typeof SERVICES)[number] | null>(null);
   return (
     <main className="overflow-x-hidden bg-background font-sans text-foreground">
+      {/* FESTIVE STRIP */}
+      <div className="bg-primary px-4 py-2.5 text-center text-sm font-semibold text-primary-foreground">
+        🎄 Christmas &amp; New Year are on the way! Give your business a festive boost 🚀{" "}
+        <a href={buildFestiveLink()} target="_blank" rel="noreferrer" className="whitespace-nowrap font-bold text-accent underline underline-offset-4">Click here 👉</a>
+      </div>
+
       {/* HERO */}
       <section className="relative isolate bg-ink text-ink-foreground">
         <div className="absolute -right-40 -top-40 -z-10 size-[42rem] rounded-full bg-primary/50 blur-[140px]" />
