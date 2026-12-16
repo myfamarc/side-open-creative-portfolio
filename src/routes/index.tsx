@@ -1,21 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, Check, Phone, Send, Sparkles } from "lucide-react";
-import logoWhite from "@/assets/famarc_logo_white.png.asset.json";
-import logoSquare from "@/assets/famarc_logo_square.png.asset.json";
+import { ArrowUpRight, Check, Facebook, Instagram, Linkedin, MessageCircle, Send, Sparkles } from "lucide-react";
+import footerLogo from "@/assets/famarc_footer_mark.png.asset.json";
+import heroLogo from "@/assets/famarc_hero_wordmark.png.asset.json";
 import heroImg from "@/assets/shoot_hero.jpg.asset.json";
 import fashionImg from "@/assets/shoot_fashion.jpg.asset.json";
 import productImg from "@/assets/shoot_product.jpg.asset.json";
 import locationImg from "@/assets/shoot_location.jpg.asset.json";
-import { buildWhatsAppLink, PHONES } from "@/lib/whatsapp";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { buildWhatsAppLink, WHATSAPP_PRIMARY } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FAMARC — Creative Ideas. Powerful Execution." },
+      { title: "FAMARC | Creative Ideas. Powerful Execution." },
       { name: "description", content: "Branding, video production, social content, Meta ads and websites for modern businesses." },
-      { property: "og:title", content: "FAMARC — Creative & Digital Growth Agency" },
-      { property: "og:description", content: "Branding, shoots, social, Meta ads and web — under one roof." },
+      { property: "og:title", content: "FAMARC | Creative & Digital Growth Agency" },
+      { property: "og:description", content: "Branding, shoots, social, Meta ads and web, all under one roof." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -34,7 +35,7 @@ const NEEDS = SERVICES.flatMap((s) => s.items);
 const ADS = ["Facebook Ads", "Instagram Ads", "Lead Generation Campaigns", "Business Promotion Campaigns", "Audience Research", "Campaign Strategy", "Creative Development for Ads", "Ad Performance Monitoring", "Campaign Optimisation"];
 
 function Index() {
-  const [open, setOpen] = useState(0);
+  const [selectedService, setSelectedService] = useState<(typeof SERVICES)[number] | null>(null);
   return (
     <main className="overflow-x-hidden bg-background font-sans text-foreground">
       {/* HERO */}
@@ -42,10 +43,10 @@ function Index() {
         <div className="absolute -right-40 -top-40 -z-10 size-[42rem] rounded-full bg-primary/50 blur-[140px]" />
         <div className="absolute -bottom-60 left-1/4 -z-10 size-[30rem] rounded-full bg-primary-glow/20 blur-[120px]" />
         <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-          <img src={logoWhite.url} alt="FAMARC" className="h-5 w-auto" />
+          <img src={heroLogo.url} alt="FAMARC" width={1570} height={209} className="h-6 w-auto sm:h-7" />
           <nav className="hidden gap-8 text-sm text-ink-foreground/70 md:flex">
+            <a href="#work" className="hover:text-ink-foreground">Work</a>
             <a href="#services" className="hover:text-ink-foreground">Services</a>
-            <a href="#work" className="hover:text-ink-foreground">Shoots</a>
             <a href="#ads" className="hover:text-ink-foreground">Meta Ads</a>
           </nav>
           <a href="#start" className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-accent-foreground transition hover:scale-105">Start a project</a>
@@ -58,7 +59,7 @@ function Index() {
               <span className="text-outline text-primary-glow">Powerful</span><br />
               Execution<span className="text-accent">.</span>
             </h1>
-            <p className="mt-8 max-w-lg text-lg text-ink-foreground/70">From branding and content creation to commercial shoots and performance marketing — we help businesses build, communicate and grow.</p>
+            <p className="mt-8 max-w-lg text-lg text-ink-foreground/70">From branding and content creation to commercial shoots and performance marketing, we help businesses build, communicate and grow.</p>
             <div className="mt-10 flex flex-wrap gap-3">
               <a href="#start" className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground shadow-[0_10px_40px_-10px] shadow-primary transition hover:bg-primary-glow">Start your project <ArrowUpRight className="size-4 transition group-hover:rotate-45" /></a>
               <a href="#work" className="inline-flex items-center rounded-full border border-ink-foreground/25 px-7 py-4 font-semibold hover:bg-ink-foreground/10">See our work</a>
@@ -67,7 +68,7 @@ function Index() {
           <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
             <div className="absolute -inset-3 rotate-3 rounded-[2rem] bg-brand" />
             <div className="relative overflow-hidden rounded-[2rem]">
-              <img src={heroImg.url} alt="Cinema camera on set" fetchPriority="high" className="aspect-[3/4] w-full object-cover" />
+              <img src={heroImg.url} alt="Cinema camera on set" fetchPriority="high" width={1200} height={1600} className="aspect-[3/4] w-full object-cover" />
               <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink to-transparent p-6 pt-24">
                 <p className="eyebrow text-accent">Brand · Shoot · Social · Ads · Web</p>
                 <p className="mt-2 font-display text-xl font-bold">A creative & digital growth agency for modern businesses.</p>
@@ -79,7 +80,7 @@ function Index() {
           </div>
         </div>
         <div className="border-y border-ink-foreground/10 bg-primary py-4">
-          <div className="flex w-max animate-marquee gap-10 font-display text-2xl font-bold uppercase">
+          <div className="flex w-max animate-marquee gap-10 font-display text-2xl font-bold">
             {[0, 1].map((k) => (
               <div key={k} className="flex gap-10" aria-hidden={k === 1}>
                 {["Build your brand", "Create your content", "Shoot your ads", "Manage your social", "Run your Meta campaigns", "Build your website"].map((t) => (
@@ -88,42 +89,6 @@ function Index() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section id="services" className="mx-auto max-w-7xl px-6 py-28">
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-          <div>
-            <p className="eyebrow text-primary">Services</p>
-            <h2 className="mt-4 font-display text-4xl font-black leading-tight sm:text-5xl">Everything your brand needs, <span className="text-primary">under one roof.</span></h2>
-          </div>
-          <p className="text-muted-foreground lg:max-w-md lg:justify-self-end">Every project is scoped to your goals, so pricing is shared on enquiry. Tap a service to see what's included.</p>
-        </div>
-        <div className="mt-14 divide-y divide-border border-y border-border">
-          {SERVICES.map((s, i) => {
-            const active = open === i;
-            return (
-              <div key={s.n}>
-                <button onClick={() => setOpen(active ? -1 : i)} aria-expanded={active} className="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-6 py-7 text-left">
-                  <span className="font-mono text-sm text-muted-foreground">{s.n}</span>
-                  <span className={`font-display text-2xl font-bold transition sm:text-4xl ${active ? "text-primary" : "group-hover:translate-x-2"}`}>{s.title}</span>
-                  <span className={`grid size-12 place-items-center rounded-full border border-border transition ${active ? "rotate-45 bg-primary text-primary-foreground" : "group-hover:bg-secondary"}`}><ArrowUpRight className="size-5" /></span>
-                </button>
-                {active && (
-                  <div className="grid gap-6 pb-10 sm:pl-14 md:grid-cols-[1fr_1.4fr]">
-                    <div className="rounded-3xl bg-brand p-8 text-primary-foreground">
-                      <p className="text-lg">{s.blurb}</p>
-                      <a href="#start" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent">Enquire about this <ArrowUpRight className="size-4" /></a>
-                    </div>
-                    <ul className="flex flex-wrap content-start gap-2">
-                      {s.items.map((it) => <li key={it} className="rounded-full border border-border bg-card px-4 py-2 text-sm">{it}</li>)}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            );
-          })}
         </div>
       </section>
 
@@ -152,6 +117,32 @@ function Index() {
         </div>
       </section>
 
+      {/* SERVICES */}
+      <section id="services" className="mx-auto w-full max-w-7xl px-6 py-28">
+        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+          <div>
+            <p className="eyebrow text-primary">Services</p>
+            <h2 className="mt-4 font-display text-4xl font-black leading-tight sm:text-5xl">Everything your brand needs, <span className="text-primary">under one roof.</span></h2>
+          </div>
+          <p className="text-muted-foreground lg:max-w-md lg:justify-self-end">Every project is scoped to your goals, so pricing is shared on enquiry. Choose a service to get started.</p>
+        </div>
+        <div className="mt-14 divide-y divide-border border-y border-border">
+          {SERVICES.map((service) => (
+            <button
+              key={service.n}
+              type="button"
+              onClick={() => setSelectedService(service)}
+              aria-label={`Enquire about ${service.title}`}
+              className="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-6 py-7 text-left"
+            >
+              <span className="font-mono text-sm text-muted-foreground">{service.n}</span>
+              <span className="font-display text-2xl font-bold transition group-hover:translate-x-2 group-hover:text-primary sm:text-4xl">{service.title}</span>
+              <span className="grid size-12 place-items-center rounded-full border border-border transition group-hover:rotate-45 group-hover:bg-primary group-hover:text-primary-foreground"><ArrowUpRight className="size-5" /></span>
+            </button>
+          ))}
+        </div>
+      </section>
+
       {/* ADS */}
       <section id="ads" className="relative isolate bg-ink py-28 text-ink-foreground">
         <div className="absolute left-0 top-0 -z-10 size-[30rem] rounded-full bg-primary/40 blur-[140px]" />
@@ -159,7 +150,7 @@ function Index() {
           <div>
             <p className="eyebrow text-primary-glow">Meta ads & performance marketing</p>
             <h2 className="mt-4 font-display text-4xl font-black leading-tight sm:text-5xl">Reach the right audience. <span className="text-accent">Every rupee working.</span></h2>
-            <p className="mt-6 max-w-lg text-ink-foreground/70">We plan, launch and optimise campaigns across Facebook and Instagram — built around your goals, tracked to results.</p>
+            <p className="mt-6 max-w-lg text-ink-foreground/70">We plan, launch and optimise campaigns across Facebook and Instagram, built around your goals and tracked to results.</p>
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               <div className="rounded-3xl bg-brand p-7">
                 <p className="eyebrow text-accent">Paid to FAMARC</p>
@@ -189,17 +180,58 @@ function Index() {
       <footer className="bg-ink py-12 text-ink-foreground">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
-            <img src={logoSquare.url} alt="FAMARC" loading="lazy" className="size-14 rounded-xl" />
+            <img src={footerLogo.url} alt="FAMARC" width={705} height={705} loading="lazy" className="size-14 rounded-xl object-cover" />
             <p className="text-sm text-ink-foreground/60">© {new Date().getFullYear()} FAMARC. All rights reserved.</p>
           </div>
-          <div className="flex flex-wrap gap-6">
-            {PHONES.map((p) => (
-              <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="flex items-center gap-2 text-sm hover:text-accent"><Phone className="size-4 text-primary-glow" />{p}</a>
-            ))}
+          <div className="flex flex-wrap items-center gap-6">
+            <a href="https://www.instagram.com/famarc.in/" target="_blank" rel="noreferrer" aria-label="FAMARC on Instagram" className="social-link"><Instagram className="size-5" /></a>
+            <a href="https://www.facebook.com/profile.php?id=61596926972377" target="_blank" rel="noreferrer" aria-label="FAMARC on Facebook" className="social-link"><Facebook className="size-5" /></a>
+            <a href="https://www.linkedin.com/company/famarc" target="_blank" rel="noreferrer" aria-label="FAMARC on LinkedIn" className="social-link"><Linkedin className="size-5" /></a>
+            <a href={`https://wa.me/${WHATSAPP_PRIMARY}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/25 px-5 py-3 text-sm text-ink-foreground/80 transition hover:border-accent hover:text-accent">
+              <MessageCircle className="size-4" /> WhatsApp us
+            </a>
           </div>
         </div>
       </footer>
+      {selectedService && <ServiceInquiryDialog service={selectedService} onClose={() => setSelectedService(null)} />}
     </main>
+  );
+}
+
+function ServiceInquiryDialog({ service, onClose }: { service: (typeof SERVICES)[number]; onClose: () => void }) {
+  const [name, setName] = useState("");
+  const [business, setBusiness] = useState("");
+  const [location, setLocation] = useState("");
+  const [details, setDetails] = useState("");
+
+  return (
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-[2rem] border-border bg-background p-6 sm:max-w-xl sm:p-9">
+        <DialogHeader className="pr-8 text-left">
+          <p className="eyebrow text-primary">Service enquiry</p>
+          <DialogTitle className="font-display text-2xl font-bold sm:text-3xl">{service.title}</DialogTitle>
+          <DialogDescription className="pt-2">{service.blurb} Tell us a little about your business and continue in WhatsApp.</DialogDescription>
+        </DialogHeader>
+        <ul className="flex flex-wrap gap-2" aria-label={`${service.title} includes`}>
+          {service.items.map((item) => <li key={item} className="rounded-full border border-border bg-card px-3 py-2 text-xs">{item}</li>)}
+        </ul>
+        <form
+          className="grid gap-3 sm:grid-cols-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            window.open(buildWhatsAppLink({ name, business, location, services: [service.title], details }), "_blank", "noopener,noreferrer");
+          }}
+        >
+          <input aria-label="Your name" autoComplete="name" required value={name} onChange={(event) => setName(event.target.value)} placeholder="Your name" className="min-w-0 rounded-xl border border-input bg-card px-4 py-3 outline-hidden focus:border-primary" />
+          <input aria-label="Business name" autoComplete="organization" required value={business} onChange={(event) => setBusiness(event.target.value)} placeholder="Business name" className="min-w-0 rounded-xl border border-input bg-card px-4 py-3 outline-hidden focus:border-primary" />
+          <input aria-label="Business location" autoComplete="address-level2" required value={location} onChange={(event) => setLocation(event.target.value)} placeholder="Business location" className="min-w-0 rounded-xl border border-input bg-card px-4 py-3 outline-hidden focus:border-primary sm:col-span-2" />
+          <textarea aria-label="Project details" value={details} onChange={(event) => setDetails(event.target.value)} placeholder="Anything else we should know? (optional)" rows={3} className="min-w-0 rounded-xl border border-input bg-card px-4 py-3 outline-hidden focus:border-primary sm:col-span-2" />
+          <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:bg-primary-glow sm:col-span-2">
+            <Send className="size-4" /> Continue to WhatsApp
+          </button>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -229,7 +261,7 @@ function ProjectForm() {
         <div>
           <p className="eyebrow text-primary">Start your project</p>
           <h2 className="mt-4 font-display text-4xl font-black leading-tight sm:text-6xl">Tell us what you <span className="text-primary">need.</span></h2>
-          <p className="mt-6 max-w-sm text-muted-foreground">Pick everything that applies. Your brief opens straight in WhatsApp — we'll reply there.</p>
+          <p className="mt-6 max-w-sm text-muted-foreground">Pick everything that applies. Your brief opens straight in WhatsApp, where you can send it to us.</p>
         </div>
         <form
           onSubmit={(e) => {
@@ -262,7 +294,7 @@ function ProjectForm() {
           <button type="submit" disabled={!ready} className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground transition enabled:hover:bg-primary-glow disabled:opacity-40">
             <Send className="size-4" /> Send brief on WhatsApp
           </button>
-          <p className="mt-3 text-xs text-muted-foreground">{ready ? `${picked.length} selected — ready to send.` : "Pick at least one service and add your name."}</p>
+          <p className="mt-3 text-xs text-muted-foreground">{ready ? `${picked.length} selected, ready to send.` : "Pick at least one service and add your name."}</p>
         </form>
       </div>
     </section>

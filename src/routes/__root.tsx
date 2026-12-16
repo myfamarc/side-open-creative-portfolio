@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "FAMARC — Creative & Digital Growth Agency" },
+      { title: "FAMARC | Creative & Digital Growth Agency" },
       { name: "description", content: "Branding, video shoots, social content, Meta ads and websites for modern businesses." },
       
-      { property: "og:title", content: "FAMARC — Creative & Digital Growth Agency" },
+      { property: "og:title", content: "FAMARC | Creative & Digital Growth Agency" },
       { property: "og:description", content: "Branding, video shoots, social content, Meta ads and websites for modern businesses." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
