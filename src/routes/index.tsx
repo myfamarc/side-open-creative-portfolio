@@ -148,12 +148,13 @@ function Index() {
                   <p className="mt-4 max-w-xs text-sm text-primary-foreground/80">{service.blurb}</p>
                 </div>
               </div>
-              <ul data-reveal className="border-t border-foreground">
-                {service.items.map((item) => (
-                  <li key={item} className="border-b border-border">
-                    <button type="button" onClick={() => setSelectedService(service)} aria-label={`Enquire about ${item}`} className="group flex w-full items-center justify-between gap-4 py-3.5 text-left">
-                      <span className="transition group-hover:translate-x-2 group-hover:text-primary">{item}</span>
-                      <span className="eyebrow flex shrink-0 items-center gap-1 text-muted-foreground group-hover:text-primary">Enquire <ArrowUpRight className="size-3.5 transition group-hover:rotate-45" /></span>
+              <ul data-reveal className="divide-y divide-border border-y border-border">
+                {service.items.map((item, i) => (
+                  <li key={item}>
+                    <button type="button" onClick={() => setSelectedService(service)} aria-label={`Enquire about ${item}`} className="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 py-5 text-left sm:gap-5">
+                      <span className="font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="font-display text-base font-bold transition group-hover:translate-x-2 group-hover:text-primary sm:text-xl">{item}</span>
+                      <span className="grid size-9 place-items-center rounded-full border border-border transition group-hover:rotate-45 group-hover:bg-primary group-hover:text-primary-foreground"><ArrowUpRight className="size-4" /></span>
                     </button>
                   </li>
                 ))}
