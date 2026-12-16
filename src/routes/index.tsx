@@ -9,10 +9,10 @@ import { buildFestiveLink, buildWhatsAppLink, WHATSAPP_PRIMARY } from "@/lib/wha
 const footerLogo = { url: footerLogoFile };
 const heroLogo = { url: heroLogoFile };
 // Stock photos from Unsplash (free Unsplash License)
-const heroImg = { url: "https://images.unsplash.com/photo-1781127445118-8140677fdea1?fm=jpg&q=80&w=1600&auto=format&fit=crop" };
+const heroImg = { url: "https://images.unsplash.com/photo-1725264775969-0057e7dd76c9?fm=jpg&q=80&w=1600&auto=format&fit=crop" };
 const fashionImg = { url: "https://images.unsplash.com/photo-1762314908181-42bbf3793da2?fm=jpg&q=80&w=1600&auto=format&fit=crop" };
 const productImg = { url: "https://images.unsplash.com/photo-1760920250029-36af9369a0bb?fm=jpg&q=80&w=1600&auto=format&fit=crop" };
-const locationImg = { url: "https://images.unsplash.com/photo-1758390851386-79c99432120e?fm=jpg&q=80&w=1600&auto=format&fit=crop" };
+const locationImg = { url: "https://images.unsplash.com/photo-1586022045111-7c6a4c2fe8e4?fm=jpg&q=80&w=1600&auto=format&fit=crop" };
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -78,7 +78,7 @@ function Index() {
           <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
             <div className="absolute -inset-3 rotate-3 rounded-[2rem] bg-brand" />
             <div className="relative overflow-hidden rounded-[2rem]">
-              <img src={heroImg.url} alt="Cinema camera on set" fetchPriority="high" width={1200} height={1600} className="aspect-[3/4] w-full object-cover" />
+              <img src={heroImg.url} alt="Sony mirrorless camera" fetchPriority="high" width={1200} height={1600} className="aspect-[3/4] w-full object-cover" />
               <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink to-transparent p-6 pt-24">
                 <p className="eyebrow text-accent">Brand · Shoot · Social · Ads · Web</p>
                 <p className="mt-2 font-display text-xl font-bold">A creative & digital growth agency for modern businesses.</p>
