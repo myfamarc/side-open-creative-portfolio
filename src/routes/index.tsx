@@ -312,13 +312,11 @@ function ProjectForm() {
           }}
           className="rounded-[2rem] border border-border bg-card p-6 shadow-[0_30px_80px_-40px] shadow-primary/40 sm:p-10"
         >
-          <ol className="mb-8 grid grid-cols-3 gap-2">
-            {["Your name", "Business", "Optional"].map((label, i) => (
-              <li key={label} aria-current={step === i + 1 ? "step" : undefined} className={`border-t-4 pt-2 text-xs font-extrabold transition-colors duration-500 ${step >= i + 1 ? "border-primary text-primary" : "border-border text-muted-foreground"}`}>
-                {i + 1}. {label}
-              </li>
+          <div role="progressbar" aria-label={`Step ${step} of 3`} aria-valuenow={step} aria-valuemin={1} aria-valuemax={3} className="mb-8 flex justify-center gap-2">
+            {[1, 2, 3].map((n) => (
+              <span key={n} className={`h-2 rounded-full transition-all duration-500 ${step === n ? "w-10 bg-primary" : "w-2 bg-primary/25"}`} />
             ))}
-          </ol>
+          </div>
           <div key={step} className="animate-rise">
             {step === 1 && (
               <label className="block font-display text-lg font-bold">What's your name?
@@ -355,7 +353,7 @@ function ProjectForm() {
           <div className="mt-8 flex flex-wrap gap-3">
             {step > 1 && <button type="button" onClick={() => setStep(step - 1)} className="rounded-full border border-border px-6 py-4 font-bold hover:border-primary">Back</button>}
             <button key={step === 3 ? "send" : "next"} type="submit" disabled={step < 3 ? !canContinue : !ready} className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-extrabold text-primary-foreground transition enabled:hover:bg-primary-glow disabled:opacity-40">
-              {step < 3 ? <>Next <ArrowUpRight className="size-4" /></> : <><Send className="size-4" /> Send on WhatsApp</>}
+              {step < 3 ? <>Next <ArrowUpRight className="size-4" /></> : <><Send className="size-4" /> Send Us on WhatsApp</>}
             </button>
           </div>
         </form>
