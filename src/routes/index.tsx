@@ -5,7 +5,7 @@ import { ArrowUpRight, Check, Facebook, Instagram, Linkedin, MessageCircle, Send
 import footerLogoFile from "@/assets/famarc_footer_mark.png";
 import heroLogoFile from "@/assets/famarc_hero_wordmark.png";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { buildContactLink, buildFestiveLink, buildWhatsAppLink, WHATSAPP_PRIMARY } from "@/lib/whatsapp";
+import { buildContactLink, buildFestiveLink, buildWhatsAppLink, buildChatLink, WHATSAPP_PRIMARY, WHATSAPP_SECONDARY } from "@/lib/whatsapp";
 
 const footerLogo = { url: footerLogoFile };
 const heroLogo = { url: heroLogoFile };
@@ -18,8 +18,8 @@ const locationImg = { url: "https://images.unsplash.com/photo-1586022045111-7c6a
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FAMARC | Creative Ideas. Powerful Execution." },
-      { name: "description", content: "Branding, video production, social content, Meta ads and websites for modern businesses." },
+      { title: "FAMARC | Marketing Agency & Video Editing in Kanpur" },
+      { name: "description", content: "FAMARC is a creative and digital marketing agency in Kanpur: branding, video editing, social content, Meta ads and websites." },
       { property: "og:title", content: "FAMARC | Creative & Digital Growth Agency" },
       { property: "og:description", content: "Branding, shoots, social, Meta ads and web, all under one roof." },
       { property: "og:type", content: "website" },
@@ -61,7 +61,7 @@ function Index() {
             <a href="#services" className="nav-link hover:text-ink-foreground">Services</a>
             <a href="#ads" className="nav-link hover:text-ink-foreground">Meta Ads</a>
           </nav>
-          <a href="#start" className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-accent-foreground transition hover:scale-105">Contact Us</a>
+          <a href="#start" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-extrabold text-accent-foreground transition hover:scale-105"><MessageCircle className="size-4" /> Contact Us</a>
         </header>
         <div className="mx-auto grid max-w-7xl gap-12 px-6 pb-24 pt-10 lg:grid-cols-[1.3fr_1fr] lg:pt-20">
           <div>
@@ -73,7 +73,7 @@ function Index() {
             </h1>
             <p className="animate-rise [animation-delay:240ms] mt-8 max-w-lg text-lg text-ink-foreground/70">From branding and content creation to commercial shoots and performance marketing, we help businesses build, communicate and grow.</p>
             <div className="animate-rise [animation-delay:360ms] mt-10 flex flex-wrap gap-3">
-              <a href="#start" className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground shadow-[0_10px_40px_-10px] shadow-primary transition hover:bg-primary-glow">Contact Us <ArrowUpRight className="size-4 transition group-hover:rotate-45" /></a>
+              <a href="#start" className="animate-sway inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 font-extrabold text-primary shadow-xl hover:[animation-play-state:paused]"><MessageCircle className="size-5" /> Contact Us!</a>
               <a href="#work" className="inline-flex items-center rounded-full border border-ink-foreground/25 px-7 py-4 font-semibold hover:bg-ink-foreground/10">See our work</a>
             </div>
           </div>
@@ -202,23 +202,40 @@ function Index() {
 
       <ProjectForm />
 
-      <footer className="bg-ink pb-28 pt-12 text-ink-foreground">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 md:flex-row md:items-center md:justify-between">
+      {/* KANPUR */}
+      <section aria-labelledby="kanpur" className="border-t border-border px-6 py-16">
+        <div className="mx-auto max-w-7xl">
+          <h2 id="kanpur" className="font-display text-2xl font-black sm:text-3xl">Marketing agency & video editing in Kanpur</h2>
+          <p className="mt-4 max-w-2xl text-muted-foreground">FAMARC is a creative and digital marketing agency in Kanpur, India, offering branding, video production and editing, social media, Meta ads and websites for local businesses.</p>
+          <p className="mt-3 text-muted-foreground">Video editor: <a href="https://www.theharshitupadhyay.com" target="_blank" rel="noreferrer" className="font-bold text-primary underline underline-offset-4">Harshit Upadhyay</a></p>
+        </div>
+      </section>
+
+      <footer className="border-t border-border bg-secondary pb-28 pt-14 text-foreground">
+        <div className="mx-auto max-w-7xl px-6">
           <div className="flex items-center gap-4">
-            <img src={footerLogo.url} alt="FAMARC" width={705} height={705} loading="lazy" className="size-14 rounded-xl object-cover" />
-            <p className="text-sm text-ink-foreground/60">© {new Date().getFullYear()} FAMARC. All rights reserved.</p>
+            <img src={footerLogo.url} alt="FAMARC" width={705} height={705} loading="lazy" className="size-16 rounded-2xl object-cover" />
+            <div>
+              <p className="font-display text-2xl font-black">FAMARC</p>
+              <p className="eyebrow text-muted-foreground">Since 2026</p>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="mt-8 flex flex-col items-start gap-3">
+            {[WHATSAPP_PRIMARY, WHATSAPP_SECONDARY].map((number, i) => (
+              <a key={number} href={buildChatLink(number)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-extrabold text-primary-foreground transition hover:translate-x-1.5 hover:bg-primary-glow">
+                <MessageCircle className="size-4" /> WhatsApp {i + 1}
+              </a>
+            ))}
+          </div>
+          <div className="mt-8 flex gap-6">
             <a href="https://www.instagram.com/famarc.in/" target="_blank" rel="noreferrer" aria-label="FAMARC on Instagram" className="social-link"><Instagram className="size-5" /></a>
             <a href="https://www.facebook.com/profile.php?id=61596926972377" target="_blank" rel="noreferrer" aria-label="FAMARC on Facebook" className="social-link"><Facebook className="size-5" /></a>
             <a href="https://www.linkedin.com/company/famarc" target="_blank" rel="noreferrer" aria-label="FAMARC on LinkedIn" className="social-link"><Linkedin className="size-5" /></a>
-            <a href={`https://wa.me/${WHATSAPP_PRIMARY}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/25 px-5 py-3 text-sm text-ink-foreground/80 transition hover:border-accent hover:text-accent">
-              <MessageCircle className="size-4" /> WhatsApp us
-            </a>
           </div>
+          <p className="mt-8 text-sm text-muted-foreground">© {new Date().getFullYear()} FAMARC · Kanpur, India</p>
         </div>
       </footer>
-      <a href={buildContactLink()} target="_blank" rel="noreferrer" aria-label="Contact us on WhatsApp" className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground shadow-xl transition hover:scale-105 active:scale-95">
+      <a href={buildContactLink()} target="_blank" rel="noreferrer" aria-label="Contact us on WhatsApp" className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3.5 text-sm font-extrabold text-primary-foreground shadow-xl ring-2 ring-white/40 transition hover:scale-105 active:scale-95">
         <MessageCircle className="size-5" /> Contact Us
       </a>
       {selectedService && <ServiceInquiryDialog service={selectedService} onClose={() => setSelectedService(null)} />}
@@ -282,6 +299,7 @@ function ProjectForm() {
   const [business, setBusiness] = useState("");
   const [details, setDetails] = useState("");
   const ready = name.trim().length > 0 && picked.length > 0;
+  const progress = (picked.length > 0 ? 50 : 0) + (name.trim() ? 50 : 0);
   const toggle = (s: string) => setPicked((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
 
   return (
@@ -300,6 +318,12 @@ function ProjectForm() {
           }}
           className="rounded-[2rem] border border-border bg-card p-6 shadow-[0_30px_80px_-40px] shadow-primary/40 sm:p-10"
         >
+          <div className="mb-8">
+            <div className="flex justify-between text-sm font-extrabold"><span>{progress === 100 ? "All set! 🎉" : progress ? "Almost there 👍" : "Let's start 👇"}</span><span className="text-primary">{progress}%</span></div>
+            <div role="progressbar" aria-label="Form progress" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} className="mt-2 h-2 overflow-hidden rounded-full bg-secondary">
+              <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${progress}%` }} />
+            </div>
+          </div>
           <p className="eyebrow text-primary">01</p>
           <h3 className="mt-1 font-display text-lg font-bold">What do you need?</h3>
           <div className="mt-5 flex flex-wrap gap-2">
@@ -307,12 +331,13 @@ function ProjectForm() {
               const on = picked.includes(s);
               return (
                 <button type="button" key={s} onClick={() => toggle(s)} aria-pressed={on}
-                  className={`rounded-full border px-4 py-2 text-sm transition ${on ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary"}`}>
+                  className={`rounded-full border px-4 py-2 text-sm font-semibold transition hover:-translate-y-1 active:scale-90 ${on ? "scale-105 border-primary bg-primary text-primary-foreground shadow-lg" : "border-border hover:border-primary"}`}>
                   {on && "✓ "}{s}
                 </button>
               );
             })}
           </div>
+          {picked.length > 0 && <button type="button" onClick={() => setPicked([])} className="mt-3 text-xs font-bold text-primary underline">Clear {picked.length} selected</button>}
           <p className="eyebrow mt-10 text-primary">02</p>
           <h3 className="mt-1 font-display text-lg font-bold">A little about you</h3>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -320,6 +345,12 @@ function ProjectForm() {
             <input aria-label="Business name" value={business} onChange={(e) => setBusiness(e.target.value)} placeholder="Business name" className="rounded-xl border border-input bg-background px-4 py-3 outline-hidden focus:border-primary" />
             <textarea aria-label="Project details" value={details} onChange={(e) => setDetails(e.target.value)} placeholder="Anything else we should know? (optional)" rows={3} className="rounded-xl border border-input bg-background px-4 py-3 outline-hidden focus:border-primary sm:col-span-2" />
           </div>
+          {ready && (
+            <div className="animate-rise mt-6 rounded-2xl bg-secondary p-4 text-sm">
+              <p className="eyebrow text-primary">Your message preview</p>
+              <p className="mt-2 whitespace-pre-line">{decodeURIComponent(buildWhatsAppLink({ name, business, services: picked, details }).split("text=")[1] ?? "")}</p>
+            </div>
+          )}
           <button type="submit" disabled={!ready} className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground transition enabled:hover:bg-primary-glow disabled:opacity-40">
             <Send className="size-4" /> Send brief on WhatsApp
           </button>

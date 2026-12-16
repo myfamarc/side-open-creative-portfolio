@@ -123,12 +123,12 @@
 @media (prefers-reduced-motion: reduce) { .animate-marquee { animation: none; } }
 
 .social-link {
-  color: oklch(0.78 0.01 285);
+  color: var(--muted-foreground);
   transition: color 180ms ease, transform 180ms ease;
 }
 
 .social-link:hover {
-  color: oklch(0.97 0.01 290);
+  color: var(--primary);
   transform: translateY(-2px);
 }
 
@@ -154,4 +154,11 @@ button:not(:disabled) { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+@keyframes sway { 0%, 100% { translate: -7px 0; } 50% { translate: 7px 0; } }
+@utility animate-sway { animation: sway 3s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sway { animation: none; }
 }

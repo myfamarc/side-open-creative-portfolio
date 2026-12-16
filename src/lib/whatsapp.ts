@@ -16,3 +16,8 @@ export function buildFestiveLink() {
 export function buildContactLink() {
   return `https://wa.me/${WHATSAPP_PRIMARY}?text=${encodeURIComponent("Hi FAMARC! I'd like to know more about your services.")}`;
 }
+
+export const WHATSAPP_SECONDARY = "917704070448";
+export function buildChatLink(number: string) {
+  return `https://wa.me/${number}?text=${encodeURIComponent("Hi FAMARC! I'd like to know more about your services.")}`;
+}
