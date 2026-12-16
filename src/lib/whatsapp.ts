@@ -12,3 +12,7 @@ export function buildWhatsAppLink(input: { name: string; business: string; servi
 export function buildFestiveLink() {
   return `https://wa.me/${WHATSAPP_PRIMARY}?text=${encodeURIComponent("Hi FAMARC! I want to boost my business this Christmas and New Year.")}`;
 }
+
+export function buildContactLink() {
+  return `https://wa.me/${WHATSAPP_PRIMARY}?text=${encodeURIComponent("Hi FAMARC! I'd like to know more about your services.")}`;
+}
