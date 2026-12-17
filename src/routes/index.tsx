@@ -5,6 +5,7 @@ import { TextCallButton } from "@/components/text-call-button";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { ArrowUpRight, Check, Facebook, Instagram, Linkedin, MessageCircle, Send, Sparkles } from "lucide-react";
 import footerLogoFile from "@/assets/famarc_footer_mark.png";
+import heroPhoto from "@/assets/famarc_hero_photo.jpg";
 import heroLogoFile from "@/assets/famarc_hero_wordmark.png";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { buildFestiveLink, buildWhatsAppLink, buildChatLink, WHATSAPP_PRIMARY, WHATSAPP_SECONDARY } from "@/lib/whatsapp";
@@ -83,7 +84,7 @@ function Index() {
           <div className="animate-rise [animation-delay:300ms] relative mx-auto w-full max-w-sm lg:max-w-none">
             <div className="absolute -inset-3 rotate-3 rounded-[2rem] bg-brand" />
             <div className="relative overflow-hidden rounded-[2rem]">
-              <img src={heroImg.url} alt="Sony mirrorless camera" fetchPriority="high" width={1200} height={1600} className="aspect-[3/4] w-full object-cover" />
+              <img src={heroPhoto} alt="FAMARC studio shoot setup" fetchPriority="high" width={1200} height={1500} className="aspect-[4/5] w-full object-cover" />
               <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink to-transparent p-6 pt-24">
                 <p className="eyebrow text-accent">Brand · Shoot · Social · Ads · Web</p>
                 <p className="mt-2 font-display text-xl font-bold">A creative & digital growth agency for modern businesses.</p>
