@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { ExpertisePath } from "@/components/expertise-path";
 import { GuideWindow } from "@/components/guide-window";
 import { TextCallButton } from "@/components/text-call-button";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
@@ -134,6 +135,9 @@ function Index() {
           </div>
         </div>
       </section>
+
+      {/* EXPERTISE */}
+      <ExpertisePath services={SERVICES} onSelect={(i) => setSelectedService(SERVICES[i]!)} />
 
       {/* SERVICES */}
       <section id="services" className="mx-auto w-full max-w-7xl px-6 py-28">
